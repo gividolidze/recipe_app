@@ -1,0 +1,3 @@
+app:
+  upload-dir: /var/uploads/
+  app-name: Recipe Prod

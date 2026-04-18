@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Recipe App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Recipe App</h1>
+
+    <!-- FORM -->
+    <form th:action="@{/add}" th:object="${recipe}" method="post" enctype="multipart/form-data">
+
+        <!-- ERROR MESSAGES -->
+        <div th:if="${#fields.hasErrors('*')}">
+            <p th:each="err : ${#fields.errors('*')}"
+               th:text="${err}"
+               style="color:red;">
+            </p>
+        </div>
+
+        <input type="text" th:field="*{name}" placeholder="Recipe name"/>
+        <input type="text" th:field="*{description}" placeholder="Description"/>
+
+        <select th:field="*{category}">
+            <option value="">Select category</option>
+            <option th:each="c : ${categories}"
+                    th:value="${c}"
+                    th:text="${c.name}">
+            </option>
+        </select>
+
+        <input type="file" name="file"/>
+
+        <button type="submit">Add Recipe</button>
+    </form>
+
+
+
+
+
+    <!-- RECIPES LIST (THIS WAS MISSING - MAIN BUG) -->
+    <div th:each="r : ${recipes}" class="card">
+
+        <h2 th:text="${r.name}"></h2>
+
+        <p th:text="${r.description}"></p>
+
+        <p>
+            <b>Category:</b>
+            <span th:if="${r.category != null}"
+                  th:text="${r.category.name}">
+            </span>
+        </p>
+
+        <img th:if="${r.imagePath != null}"
+             th:src="${r.imagePath}"
+             width="200"/>
+
+    </div>
+
+</div>
+
+</body>
+</html>

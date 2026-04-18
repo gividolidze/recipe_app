@@ -1,0 +1,3 @@
+app:
+  upload-dir: uploads/
+  app-name: Recipe Dev
